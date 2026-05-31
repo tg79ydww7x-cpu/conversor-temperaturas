@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Temperaturas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='historial.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" href="{{ url_for('static', filename='termometro.png') }}" type="image/png">
+</head>
+<body>
+
+    <div class="contenedor">
+        <div class="termometro">
+            <a href="/" class="btn-regresar">Regresar</a>
+            <h1>Historial de Temperaturas</h1>
+            <i class="fa-solid fa-temperature-half"></i>
+            <form action="/borrar" method="post">
+                <button type="submit" class="btn-borrar">Borrar historial</button>
+            </form>
+        </div>
+
+        <table>
+            <thead class="encabezado">
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Temperatura</th>
+                    <th>Escala Origen</th>
+                    <th>Escala Destino</th>
+                    <th>Resultado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for conversion in conversiones %}
+                    <tr>
+                        <td>{{ conversion[0] }}</td> 
+                        <td>{{ conversion[1] }}</td> 
+                        <td>{{ conversion[2] }}</td> 
+                        <td>{{ conversion[3] }}</td> 
+                        <td>{{ conversion[4] }}</td> 
+                        <td>{{ conversion[5] }}</td> 
+                    </tr>
+                    {% endfor%}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

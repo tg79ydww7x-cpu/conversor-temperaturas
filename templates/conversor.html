@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de temperaturas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='conversor.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" href="{{ url_for('static', filename='termometro.png') }}" type="image/png">
+</head>
+<body>
+    <div class="contenedor">
+        <i class="fa-solid fa-temperature-half"></i>
+        <h1 class="titulo">Conversor de Temperaturas</h1>
+        <p>Ingresa la temperatura a convertir</p>
+        
+        <form action="/" method="post" class="formulario">
+            <div class="input-grupo">
+                <input type="number" name="temperatura" placeholder="Ej: 60°" value="{{ temperatura if temperatura is not none else '' }}" step="0.1" class="inp-temp">
+                <span class="celsius">°</span>
+            </div>
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+            <select name="escala_origen" class="escalas">
+                <option value="celsius" {{ 'selected' if escala_origen=='celsius' }}>Celsius (°C)</option>
+                <option value="fahrenheit" {{ 'selected' if escala_origen=='fahrenheit' }}>Fahrenheit (°F)</option>
+                <option value="kelvin" {{ 'selected' if escala_origen=='kelvin' }}>Kelvin (°K)</option>
+                <option value="rankine" {{ 'selected' if escala_origen=='rankine' }}>Rankine (°R)</option>
+            </select>
+            <select name="escala_destino" class="escalas">
+                <option value="celsius" {{ 'selected' if escala_destino=='celsius' }}>Celsius (°C)</option>
+                <option value="fahrenheit" {{ 'selected' if escala_destino=='fahrenheit' }}>Fahrenheit (°F)</option>
+                <option value="kelvin" {{ 'selected' if escala_destino=='kelvin' }}>Kelvin (°K)</option>
+                <option value="rankine" {{ 'selected' if escala_destino=='rankine' }}>Rankine (°R)</option>
+            </select>
+            <button type="submit" class="btn-calcular">Calcular</button>
+        </form>
+
+        {% if celsius or fahrenheit or kelvin or rankine %}
+            <div class="resultado">
+                <p>RESULTADO</p>
+                {% if celsius is not none %}
+                <p>{{ "%.2f"|format(celsius) }} °C</p>
+                {% endif %}
+                {% if fahrenheit is not none %}
+                <p>{{ "%.2f"|format(fahrenheit) }} °F</p>
+                {% endif %}
+                {% if kelvin is not none %}
+                <p>{{ "%.2f"|format(kelvin) }} K</p>
+                {% endif %}
+                {% if rankine is not none %}
+                <p>{{ "%.2f"|format(rankine) }} °R</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <a href="/historial" class="btn-historial">
+            <i class="fa-solid fa-clock-rotate-left"></i> Ver historial
+        </a>
+    </div>
+</body>
+</html>
