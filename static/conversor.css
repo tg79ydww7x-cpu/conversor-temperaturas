@@ -133,4 +133,8 @@ body {
         padding: 8px 15px;
         white-space: nowrap;
     }
+
+    .resultado p:last-child {
+        font-size: 20px;
+    }
 }
