@@ -89,11 +89,11 @@ table {
 @media (max-width: 600px) {
     .contenedor {
         padding: 10px;
+        overflow-x: auto;
     }
 
     table {
-        display: block;
-        overflow-x: auto;
+        min-width: 600px;
     }
 
     th,
