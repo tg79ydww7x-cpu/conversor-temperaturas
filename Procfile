@@ -1,1 +1,1 @@
-web: gunicorn conversor:app
+web: gunicorn app:app
