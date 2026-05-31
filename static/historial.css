@@ -85,3 +85,14 @@ th, td {
 table {
     width: 100%;
 }
+
+@media (max-width: 600px) {
+    .contenedor {
+        padding: 10px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
