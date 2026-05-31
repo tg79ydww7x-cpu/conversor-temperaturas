@@ -127,4 +127,10 @@ body {
     .titulo {
         font-size: 20px;
     }
+
+    .btn-historial {
+        font-size: 13px;
+        padding: 8px 15px;
+        white-space: nowrap;
+    }
 }
